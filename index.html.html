@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan | Choirun Anwar & Asri Widyasari</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins', sans-serif; background:#fdf8f3; color:#4a3f35; }
+    section { padding:60px 20px; text-align:center; }
+    h1,h2 { font-family:'Playfair Display', serif; }
+    .fade { opacity:0; transform:translateY(20px); transition:1s ease; }
+    .fade.show { opacity:1; transform:none; }
+    .hero {
+      min-height:100vh;
+      background:linear-gradient(rgba(80,60,40,.45),rgba(80,60,40,.45)), url('https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e');
+      background-size:cover;
+      background-position:center;
+      color:#fffaf2;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+    }
+    .box { max-width:700px; margin:auto; }
+    .couple img { width:150px; height:150px; border-radius:50%; object-fit:cover; margin:15px; }
+    .event { background:#fffaf2; margin:20px auto; padding:30px; border-radius:20px; box-shadow:0 10px 30px rgba(80,60,40,.12); }
+    footer { padding:30px; font-size:14px; color:#777; }
+    button { padding:14px 30px; border:none; border-radius:30px; background:#c9a66b; color:#fff; font-weight:500; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+<!-- Tombol Buka Undangan -->
+<div id="cover" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#fdf8f3;display:flex;align-items:center;justify-content:center;z-index:9999;flex-direction:column;">
+  <h1 style="font-family:'Playfair Display',serif;margin-bottom:20px;">Choirun Anwar & Asri Widyasari</h1>
+  <button onclick="openInvite()">Buka Undangan</button>
+</div>
+
+<!-- Musik -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Choirun Anwar & Asri Widyasari</h1>
+  <p>Akan Melangsungkan Pernikahan</p>
+  <p>Ahad, 29 Maret 2026</p>
+  <h2 id="countdown"></h2>
+  <p>Ahad, 12 Januari 2026</p>
+</section>
+
+<!-- Pembukaan -->
+<section class="fade">
+  <div class="box">
+    <p>Assalamu'alaikum Warahmatullahi Wabarakatuh</p><br>
+    <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami.</p><br>
+    <p style="font-style:italic">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
+    <p><strong>(QS. Ar-Rum : 21)</strong></p>
+  </div>
+</section>
+
+<!-- Mempelai -->
+<section class="couple fade">
+  <h2>Mempelai</h2><br>
+  <h3>Choirun Anwar</h3>
+  <p>Putra dari Bapak Suseno Aji & Ibu Alimah</p><br>
+  <h3>Asri Widyasari</h3>
+  <p>Putri dari Bapak Sutanto & Ibu Juariyah</p>
+</section>
+
+<!-- Acara -->
+<section>
+  <h2>Detail Acara</h2>
+  <div class="event">
+    <h3>Akad Nikah</h3>
+    <p>Ahad, 29 Maret 2026</p>
+    <p>Pukul 08.00 WIB</p>
+    <p>Dk. Semboja Timur RT 003 RW 001<br>Ds. Kaliboja, Kec. Paninggaran<br>Kab. Pekalongan</p>
+  </div>
+  <div class="event">
+    <h3>Resepsi</h3>
+    <p>Ahad, 29 Maret 2026</p>
+    <p>Pukul 11.00 WIB - Selesai</p>
+    <p>Dk. Semboja Timur RT 003 RW 001<br>Ds. Kaliboja, Kec. Paninggaran<br>Kab. Pekalongan</p>
+  </div>
+</section>
+
+<!-- Maps -->
+<section>
+  <h2>Lokasi Acara</h2><br>
+  <iframe src="https://www.google.com/maps?q=Dk.%20Semboja%20Timur%20RT%20003%20RW%20001%20Ds.%20Kaliboja%20Kec.%20Paninggaran%20Kab.%20Pekalongan&output=embed" width="100%" height="300" style="border:0; border-radius:16px;" allowfullscreen="" loading="lazy"></iframe>
+</section>
+
+<!-- RSVP -->
+<section>
+  <h2>RSVP</h2><br>
+  <div class="event">
+    <form onsubmit="sendRSVP(event)">
+      <input type="text" id="nama" placeholder="Nama Tamu" required style="padding:10px;width:100%;margin-bottom:10px;">
+      <select id="kehadiran" required style="padding:10px;width:100%;margin-bottom:10px;">
+        <option value="">Konfirmasi Kehadiran</option>
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+      </select>
+      <textarea id="pesan" placeholder="Ucapan & Doa" style="padding:10px;width:100%;margin-bottom:10px;"></textarea>
+      <button type="submit">Kirim RSVP via WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- Galeri -->
+
+
+<!-- Penutup -->
+<section>
+  <div class="box">
+    <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p><br>
+    <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p><br>
+    <h3>Choirun Anwar & Pasangan</h3>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Undangan Pernikahan Digital</p>
+</footer>
+
+<script>
+const targetDate = new Date('March 29, 2026 00:00:00').getTime();
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+  if(distance > 0){
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    document.getElementById('countdown').innerHTML = days + ' Hari Menuju Hari Bahagia';
+  }
+}, 1000);
+</script>
+<script>
+// Countdown
+const targetDate = new Date('March 29, 2026 00:00:00').getTime();
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+  if(distance > 0){
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    document.getElementById('countdown').innerHTML = days + ' Hari Menuju Hari Bahagia';
+  }
+}, 1000);
+
+// Animasi scroll
+const faders = document.querySelectorAll('.fade');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){ entry.target.classList.add('show'); }
+  });
+});
+faders.forEach(fade => observer.observe(fade));
+
+// Buka Undangan
+function openInvite(){
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('bgMusic').play();
+}
+
+function sendRSVP(e){
+  e.preventDefault();
+  const nama = document.getElementById('nama').value;
+  const hadir = document.getElementById('kehadiran').value;
+  const pesan = document.getElementById('pesan').value;
+  const wa = '6285172092808';
+  const text = `RSVP Undangan Pernikahan%0ANama: ${nama}%0AKehadiran: ${hadir}%0AUcapan: ${pesan}`;
+  window.open(`https://wa.me/${wa}?text=${text}`, '_blank');
+}(){
+  document.getElementById('cover').style.display = 'none';
+}
+</script>
+</body>
+</html>
